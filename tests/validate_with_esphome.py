@@ -220,15 +220,15 @@ SAMPLES["vorlagen-d1"] = project("d1_mini", "vorlagen-d1", [
 ])
 
 
-def lt_sample(key, board):
+def lt_sample(key, board, pwm=True):
     pw = free(board, 4, pwm=True)
     used = set(pw)
     others = [x for x in free(board, 20) if x not in used]
-    SAMPLES[key] = project(board, key, [
+    lights = [
         comp("light_rgb", "Farbe", {"red": pw[0], "green": pw[1], "blue": pw[2]}, fx_pulse=True),
         comp("light_pwm", "Weiss", {"pin": pw[3]}),
-        comp("switch", "Relais", {"pin": others[0]}),
-    ])
+    ] if pwm else [comp("light_binary", "Licht", {"pin": pw[0]})]
+    SAMPLES[key] = project(board, key, [*lights, comp("switch", "Relais", {"pin": others[0]})])
     if len(others) >= 4:  # (Taster, DHT, DS18B20 – nur wenn genug Pins da sind)
         SAMPLES[key]["components"] += [
             comp("binary_sensor", "Taster", {"pin": others[1]}),
@@ -244,7 +244,7 @@ lt_sample("beken-cb2s", "cb2s")
 lt_sample("beken-wb2s", "wb2s")
 lt_sample("beken-tuya-n", "generic-bk7231n-qfn32-tuya")
 lt_sample("realtek", "generic-rtl8710bn-2mb-788k")
-lt_sample("lightning", "generic-ln882h")
+lt_sample("lightning", "generic-ln882h", pwm=False)
 SAMPLES["pico-w"] = project("rpipicow", "pico-w", [
     comp("light_rgbw", "Band", {"red": "GPIO10", "green": "GPIO11", "blue": "GPIO12", "white": "GPIO13"}),
     comp("binary_sensor", "Taster", {"pin": "GPIO14"}),

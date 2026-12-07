@@ -19,7 +19,7 @@ window.localStorage.setItem("esphome_studio_lang", "en");
 window.eval(readFileSync(path.join(here, "../custom_components/esphome_studio/frontend/esphome-studio-panel.js"), "utf8"));
 
 const hass = { connection: { sendMessagePromise: async (msg) =>
-  JSON.parse(execFileSync("python3", ["-I", path.join(here, "bridge.py"), stateFile], { input: JSON.stringify(msg) }).toString()) } };
+  JSON.parse(execFileSync("python3", ["-I", path.join(here, "bridge.py"), stateFile], { input: JSON.stringify(msg), maxBuffer: 16 * 1024 * 1024 }).toString()) } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const el = window.document.createElement("esphome-studio-panel");
 window.document.body.append(el);

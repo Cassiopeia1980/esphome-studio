@@ -22,7 +22,7 @@ const hass = {
   connection: {
     sendMessagePromise: async (msg) => {
       calls++;
-      const out = execFileSync("python3", ["-I", path.join(here, "bridge.py"), stateFile], { input: JSON.stringify(msg) });
+      const out = execFileSync("python3", ["-I", path.join(here, "bridge.py"), stateFile], { input: JSON.stringify(msg), maxBuffer: 16 * 1024 * 1024 });
       return JSON.parse(out.toString());
     },
   },

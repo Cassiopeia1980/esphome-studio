@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.5
+- Fix: Lightning LN882H bietet keine PWM-Lichter mehr an (dimmbar, RGB, RGBW, RGBWW), weil ESPHome dort kein PWM unterstützt und die YAML ungültig war.
+- Tests: Panel-Rauchtest verkraftet den größer gewordenen Katalog (über 1 MiB).
+
 ## 0.18.4
 - Fix: Auch der Einzel-Import aus dem Builder behält den vorhandenen API-Schlüssel.
 - Neu: Startseite hat den Knopf „secrets.yaml einfügen“; die secrets.yaml lässt sich so von Hand ins Studio kopieren (Secrets-Speicher) und wird beim Einlesen genutzt.
