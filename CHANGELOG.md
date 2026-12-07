@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.18.6
+- Fix: Das Panel zeigte noch die Vorversion an, weil `VERSION` in `const.py` nicht mitgezogen wurde. Neuer Test prüft, dass `const.py` und `manifest.json` dieselbe Version haben.
+
 ## 0.18.5
 - Fix: Lightning LN882H bietet keine PWM-Lichter mehr an (dimmbar, RGB, RGBW, RGBWW), weil ESPHome dort kein PWM unterstützt und die YAML ungültig war.
 - Tests: Panel-Rauchtest verkraftet den größer gewordenen Katalog (über 1 MiB).
