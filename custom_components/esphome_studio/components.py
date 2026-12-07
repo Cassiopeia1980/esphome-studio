@@ -19,6 +19,8 @@ ESP32 = ["esp32"]
 # ESP32-Varianten ohne RMT-Hardware (kein LED-Streifen, kein IR-Sender)
 NO_RMT = ["esp32c2", "esp32c61"]
 NO_LT = ["esp8266", "esp32", "rp2"]
+# ESPHome kennt für Lightning LN882H kein PWM (libretiny_pwm wird dort abgelehnt)
+PWM = ["esp8266", "esp32", "bk72xx", "rtl87xx", "rp2"]
 
 GROUP_OUT = "Ausgänge"
 GROUP_LIGHT = "Lichter"
@@ -101,24 +103,24 @@ COMPONENTS: dict[str, dict[str, Any]] = {
         "options": [INVERTED, NAME_NONE, LIGHT_RESTORE],
     },
     "light_pwm": {
-        "label": "Licht dimmbar (PWM)", "group": GROUP_LIGHT, "platforms": ALL, "icon": "mdi:lightbulb-on",
+        "label": "Licht dimmbar (PWM)", "group": GROUP_LIGHT, "platforms": PWM, "icon": "mdi:lightbulb-on",
         "pins": [_pin("pin", "Pin", "pwm")],
         "options": [INVERTED, FREQUENCY, NAME_NONE, LIGHT_RESTORE, FX_PULSE, FX_RANDOM, FX_STROBE],
     },
     "light_rgb": {
-        "label": "RGB-Licht (3 PWM-Kanäle)", "group": GROUP_LIGHT, "platforms": ALL, "icon": "mdi:palette",
+        "label": "RGB-Licht (3 PWM-Kanäle)", "group": GROUP_LIGHT, "platforms": PWM, "icon": "mdi:palette",
         "pins": [_pin("red", "Rot", "pwm"), _pin("green", "Grün", "pwm"), _pin("blue", "Blau", "pwm")],
         "options": [INVERTED, FREQUENCY, NAME_NONE, LIGHT_RESTORE, FX_PULSE, FX_RANDOM, FX_STROBE],
     },
     "light_rgbw": {
-        "label": "RGBW-Licht (4 PWM-Kanäle)", "group": GROUP_LIGHT, "platforms": ALL, "icon": "mdi:palette",
+        "label": "RGBW-Licht (4 PWM-Kanäle)", "group": GROUP_LIGHT, "platforms": PWM, "icon": "mdi:palette",
         "pins": [_pin("red", "Rot", "pwm"), _pin("green", "Grün", "pwm"), _pin("blue", "Blau", "pwm"),
                  _pin("white", "Weiß", "pwm")],
         "options": [INVERTED, FREQUENCY, NAME_NONE, LIGHT_RESTORE, FX_PULSE, FX_RANDOM, FX_STROBE,
                     _bool("color_interlock", "Weiß und Farbe nicht gleichzeitig", False)],
     },
     "light_rgbww": {
-        "label": "RGBWW-Licht (5 PWM-Kanäle)", "group": GROUP_LIGHT, "platforms": ALL, "icon": "mdi:palette",
+        "label": "RGBWW-Licht (5 PWM-Kanäle)", "group": GROUP_LIGHT, "platforms": PWM, "icon": "mdi:palette",
         "pins": [_pin("red", "Rot", "pwm"), _pin("green", "Grün", "pwm"), _pin("blue", "Blau", "pwm"),
                  _pin("cold_white", "Kaltweiß", "pwm"), _pin("warm_white", "Warmweiß", "pwm")],
         "options": [INVERTED, FREQUENCY,

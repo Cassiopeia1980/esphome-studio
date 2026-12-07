@@ -472,7 +472,7 @@ def _opt(c: dict[str, Any], key: str) -> Any:
 
 
 PWM_PLATFORM = {"esp32": "ledc", "esp8266": "esp8266_pwm", "rp2": "rp2040_pwm", "bk72xx": "libretiny_pwm",
-                "rtl87xx": "libretiny_pwm", "ln882x": "libretiny_pwm"}
+                "rtl87xx": "libretiny_pwm"}
 
 
 def _pwm_output(ctx: Ctx, c: dict[str, Any], key: str, kind_label: str = "") -> str | None:
@@ -480,7 +480,9 @@ def _pwm_output(ctx: Ctx, c: dict[str, Any], key: str, kind_label: str = "") -> 
     if pin is None:
         return None
     oid = ctx.uid(f"out_{c['name']}_{key}")
-    plat = PWM_PLATFORM.get(ctx.platform, "ledc")
+    plat = PWM_PLATFORM.get(ctx.platform)
+    if plat is None:  # Plattform ohne PWM, die Fehlermeldung kommt aus der Plattformprüfung
+        return None
     out: dict[str, Any] = {"platform": plat, "id": oid, "pin": ctx.pin_cfg(pin, inverted=bool(_opt(c, "inverted")))}
     f = _freq(ctx, c)
     if f:

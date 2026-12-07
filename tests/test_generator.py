@@ -287,3 +287,11 @@ def test_board_search_meta_is_light():
     meta = boards.boards_meta()
     assert len(json.dumps(meta)) < 150_000 and "pins" not in meta[0]
     assert boards.board_detail("gibts-nicht") is None and boards.board_detail("d1_mini")["pins"]
+
+
+def test_no_pwm_on_ln882h():
+    pins = [p["id"] for p in boards.BOARDS["generic-ln882h"]["pins"] if not p.get("no_pwm")]
+    r = gen.generate(proj("generic-ln882h", [comp("light_pwm", "Weiss", {"pin": pins[0]})]), STORED)
+    assert not r["ok"]
+    assert any("gibt es bei" in e for e in r["errors"]), r["errors"]
+    assert "_pwm" not in r["yaml"] and "ledc" not in r["yaml"]
