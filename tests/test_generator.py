@@ -295,3 +295,11 @@ def test_no_pwm_on_ln882h():
     assert not r["ok"]
     assert any("gibt es bei" in e for e in r["errors"]), r["errors"]
     assert "_pwm" not in r["yaml"] and "ledc" not in r["yaml"]
+
+
+def test_neopixelbus_warning_only_on_esp32():
+    extra = "light:\n  - platform: neopixelbus\n    type: GRB\n    pin: GPIO5\n    num_leds: 10\n    name: Strip\n"
+    on32 = gen.generate(proj("esp32dev", extra_yaml=extra), STORED)["warnings"]
+    assert any("neopixelbus" in w and "2026.12" in w for w in on32)
+    on8266 = gen.generate(proj("d1_mini", extra_yaml=extra), STORED)["warnings"]
+    assert not any("neopixelbus" in w and "2026.12" in w for w in on8266)

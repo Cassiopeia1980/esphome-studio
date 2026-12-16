@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.18.7
+- Neu: Warnung, wenn ein Projekt auf einem ESP32 `neopixelbus` nutzt (Katalog-Baustein oder Zusatz-YAML). ESPHome 2026.12 unterstützt das dort nicht mehr; stattdessen `esp32_rmt_led_strip` verwenden.
+
 ## 0.18.6
 - Fix: Das Panel zeigte noch die Vorversion an, weil `VERSION` in `const.py` nicht mitgezogen wurde. Neuer Test prüft, dass `const.py` und `manifest.json` dieselbe Version haben.
 

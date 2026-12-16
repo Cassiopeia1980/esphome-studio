@@ -462,5 +462,7 @@
   "OTA ist aus: der Device Builder kann dieses Gerät nicht per Funk aktualisieren.": "OTA is off: the Device Builder cannot update this device over the air.",
   "Name des Laufzeit-Sensors aus dem Original übernommen: {0}": "Uptime sensor name taken from the original: {0}",
   "Uptime-Sensor „{0}“ in die Studio-Laufzeit übernommen": "Uptime sensor \"{0}\" taken over by the Studio uptime",
-  "Doppelter Gerätename im Builder.": "Duplicate device name in the Builder."
+  "Doppelter Gerätename im Builder.": "Duplicate device name in the Builder.",
+  "„{0}“: neopixelbus wird ab ESPHome 2026.12 auf dem ESP32 nicht mehr unterstützt. Den LED-Streifen-Baustein des Studios (esp32_rmt_led_strip) nehmen, sonst lässt sich die Firmware nicht mehr bauen.": "\"{0}\": neopixelbus is no longer supported on the ESP32 from ESPHome 2026.12. Use the Studio's LED strip component (esp32_rmt_led_strip), otherwise the firmware can no longer be built.",
+  "Zusatz-YAML: neopixelbus wird ab ESPHome 2026.12 auf dem ESP32 nicht mehr unterstützt. Auf esp32_rmt_led_strip umstellen.": "Extra YAML: neopixelbus is no longer supported on the ESP32 from ESPHome 2026.12. Switch to esp32_rmt_led_strip."
 }

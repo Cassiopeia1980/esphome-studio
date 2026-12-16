@@ -1249,6 +1249,9 @@ def _generate(project: dict[str, Any], stored: dict[str, Any]) -> dict[str, Any]
             ctx.err(f"„{c.get('name') or '?'}“: Baustein „{c.get('cat')}“ ist nicht im Katalog.")
         c["name"] = str(c.get("name") or "").strip()
         ctx.uid_map[str(c.get("uid") or "")] = c
+        if c["type"] == "generic" and c.get("cat") == "neopixelbus.light" and ctx.platform == "esp32":
+            ctx.warn(f"„{c.get('name') or '?'}“: neopixelbus wird ab ESPHome 2026.12 auf dem ESP32 nicht mehr unterstützt. "
+                     "Den LED-Streifen-Baustein des Studios (esp32_rmt_led_strip) nehmen, sonst lässt sich die Firmware nicht mehr bauen.")
 
     for c in comps:
         o_ = c["options"]
@@ -1558,6 +1561,9 @@ def _generate(project: dict[str, Any], stored: dict[str, Any]) -> dict[str, Any]
         out = reordered
 
     extra_text = str(p.get("extra_yaml") or "").strip()
+    if extra_text and ctx.platform == "esp32" and re.search(r"platform:\s*[\"']?neopixelbus\b", extra_text):
+        ctx.warn("Zusatz-YAML: neopixelbus wird ab ESPHome 2026.12 auf dem ESP32 nicht mehr unterstützt. "
+                 "Auf esp32_rmt_led_strip umstellen.")
     if extra_text:
         try:
             extra = load_text(extra_text)
